@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Touba Optics — Galerie du Grand Magal</title>
+  <meta name="description" content="Immortaliser la dévotion et les moments partagés au cœur de la ville sainte." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --clr-bg:#0B130E; --clr-surface:#0D3B2E; --clr-surface-2:#112e22;
+      --clr-gold-deep:#D4AF37; --clr-gold-light:#FCF6BA;
+      --clr-pearl:#ECEFF1; --clr-muted:#90A4AE;
+      --ff-display:'Cinzel',serif; --ff-body:'Plus Jakarta Sans',sans-serif;
+      --radius-card:16px; --radius-pill:999px;
+      --transition:0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--clr-bg);color:var(--clr-pearl);font-family:var(--ff-body);font-size:16px;line-height:1.6;overflow-x:hidden;}
+    img{display:block;width:100%;height:100%;object-fit:cover;}
+
+    /* HEADER */
+    .site-header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem clamp(1.5rem,4vw,3rem);transition:background var(--transition);}
+    .site-header.scrolled{background:rgba(11,19,14,0.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,175,55,0.12);}
+    .logo{font-family:var(--ff-display);font-size:1.15rem;font-weight:700;letter-spacing:0.05em;background:linear-gradient(90deg,var(--clr-gold-light),var(--clr-gold-deep));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;}
+    .logo span{font-weight:400;opacity:0.7;}
+
+    /* HERO */
+    .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(2rem,6vw,5rem);overflow:hidden;background:var(--clr-surface);}
+    .hero__arabesque{position:absolute;inset:0;pointer-events:none;opacity:0.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath fill='%23D4AF37' d='M60 0C28 0 0 28 0 60s28 60 60 60 60-28 60-60S92 0 60 0zm0 8c28.7 0 52 23.3 52 52S88.7 112 60 112 8 88.7 8 60 31.3 8 60 8zm0 10c-23.2 0-42 18.8-42 42s18.8 42 42 42 42-18.8 42-42-18.8-42-42-42zm0 8c18.8 0 34 15.2 34 34S78.8 94 60 94 26 78.8 26 60s15.2-34 34-34zm0 10a24 24 0 100 48 24 24 0 000-48z'/%3E%3C/svg%3E");background-size:120px 120px;}
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--clr-bg) 0%,rgba(11,19,14,0.5) 50%,transparent 100%);pointer-events:none;}
+    .hero__bar{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--clr-gold-deep),var(--clr-gold-light),var(--clr-gold-deep),transparent);}
+    .hero__content{position:relative;z-index:2;max-width:820px;}
+    .hero__eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--clr-gold-deep);margin-bottom:1.2rem;}
+    .hero__eyebrow::before,.hero__eyebrow::after{content:'';display:block;width:32px;height:1px;background:var(--clr-gold-deep);opacity:0.6;}
+    .hero__title{font-family:var(--ff-display);font-size:clamp(2.8rem,7vw,6rem);font-weight:700;line-height:1.08;background:linear-gradient(135deg,var(--clr-gold-light) 0%,var(--clr-gold-deep) 55%,#a07c14 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;}
+    .hero__slogan{font-size:clamp(0.95rem,1.8vw,1.15rem);font-weight:300;color:var(--clr-muted);max-width:520px;margin-bottom:2.4rem;}
+    .hero__cta{display:inline-flex;align-items:center;gap:0.6rem;padding:0.8rem 2rem;background:linear-gradient(135deg,var(--clr-gold-deep),#b8922a);color:var(--clr-bg);font-family:var(--ff-body);font-size:0.9rem;font-weight:600;border:none;border-radius:var(--radius-pill);cursor:pointer;text-decoration:none;transition:var(--transition);letter-spacing:0.04em;}
+    .hero__cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,175,55,0.35);}
+    .hero__scroll{position:absolute;bottom:2rem;right:clamp(1.5rem,4vw,3rem);z-index:2;display:flex;flex-direction:column;align-items:center;gap:0.4rem;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--clr-muted);opacity:0.7;}
+    .hero__scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--clr-gold-deep),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+    @keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(1);}50%{opacity:1;transform:scaleY(0.6);}}
+
+    /* GALLERY */
+    .gallery-section{padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3rem);}
+    .section-header{text-align:center;margin-bottom:3rem;}
+    .section-eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--clr-gold-deep);margin-bottom:0.6rem;}
+    .section-title{font-family:var(--ff-display);font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:600;color:var(--clr-pearl);}
+
+    /* LOADING */
+    .gallery-loading{display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding:4rem 2rem;color:var(--clr-muted);}
+    .spinner{width:48px;height:48px;border:2px solid rgba(212,175,55,0.15);border-top-color:var(--clr-gold-deep);border-radius:50%;animation:spin 0.9s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .loading-text{font-size:0.85rem;letter-spacing:0.1em;}
+    .gallery-error{display:none;text-align:center;padding:3rem 2rem;color:var(--clr-muted);font-size:0.9rem;}
+
+    /* FILTER */
+    .filter-bar{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-bottom:2.5rem;}
+    .filter-btn{padding:0.45rem 1.15rem;border-radius:var(--radius-pill);border:1px solid rgba(212,175,55,0.3);background:transparent;color:var(--clr-muted);font-family:var(--ff-body);font-size:0.82rem;font-weight:500;cursor:pointer;transition:var(--transition);}
+    .filter-btn:hover{border-color:var(--clr-gold-deep);color:var(--clr-gold-light);}
+    .filter-btn.active{background:linear-gradient(135deg,var(--clr-gold-deep),#b8922a);border-color:transparent;color:var(--clr-bg);font-weight:600;}
+
+    /* BENTO GRID */
+    .bento-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:200px;gap:12px;max-width:1400px;margin:0 auto;}
+    .card{position:relative;border-radius:var(--radius-card);overflow:hidden;background:var(--clr-surface-2);cursor:pointer;transition:opacity var(--transition),transform var(--transition);}
+    .card.hidden{opacity:0;pointer-events:none;transform:scale(0.96);}
+    .card:hover .card__overlay{opacity:1;}
+    .card:hover img{transform:scale(1.04);}
+    .card img{transition:transform 0.55s cubic-bezier(0.4,0,0.2,1);}
+    .card::after{content:'';position:absolute;inset:0;border-radius:var(--radius-card);border:1px solid transparent;transition:border-color var(--transition);pointer-events:none;}
+    .card:hover::after{border-color:rgba(212,175,55,0.4);}
+    .card--wide{grid-column:span 8;grid-row:span 2;}
+    .card--tall{grid-column:span 4;grid-row:span 2;}
+    .card--small{grid-column:span 4;grid-row:span 1;}
+    .card--medium{grid-column:span 6;grid-row:span 2;}
+    .card--feature{grid-column:span 6;grid-row:span 3;}
+    .card__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,19,14,0.9) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;opacity:0;transition:var(--transition);}
+    .card__name{font-family:var(--ff-display);font-size:0.95rem;font-weight:600;color:var(--clr-gold-light);margin-bottom:0.2rem;}
+    .card__caption{font-size:0.75rem;color:var(--clr-muted);}
+    .card--skeleton{background:linear-gradient(90deg,var(--clr-surface-2) 25%,#1a4033 50%,var(--clr-surface-2) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+    @keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+    /* LIGHTBOX */
+    .lightbox{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(11,19,14,0.96);backdrop-filter:blur(24px);opacity:0;pointer-events:none;transition:opacity 0.3s ease;}
+    .lightbox.open{opacity:1;pointer-events:all;}
+    .lightbox__close{position:absolute;top:1.5rem;right:1.5rem;width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,55,0.3);background:transparent;color:var(--clr-gold-deep);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition);}
+    .lightbox__close:hover{background:var(--clr-gold-deep);color:var(--clr-bg);}
+    .lightbox__img{max-width:min(90vw,900px);max-height:85svh;border-radius:12px;object-fit:contain;box-shadow:0 32px 80px rgba(0,0,0,0.6);width:auto;height:auto;}
+    .lightbox__info{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);text-align:center;}
+    .lightbox__name{font-family:var(--ff-display);font-size:1rem;color:var(--clr-gold-light);}
+    .lightbox__caption{font-size:0.8rem;color:var(--clr-muted);}
+
+    /* FOOTER */
+    .site-footer{border-top:1px solid rgba(212,175,55,0.1);padding:2.5rem clamp(1.5rem,4vw,3rem);display:flex;flex-direction:column;align-items:center;gap:0.8rem;text-align:center;}
+    .footer__logo{font-family:var(--ff-display);font-size:1rem;background:linear-gradient(90deg,var(--clr-gold-light),var(--clr-gold-deep));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .footer__slogan{font-size:0.78rem;color:var(--clr-muted);font-style:italic;max-width:420px;}
+    .footer__copy{font-size:0.7rem;color:rgba(144,164,174,0.5);letter-spacing:0.05em;}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .bento-grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:160px;}
+      .card--wide{grid-column:span 6;grid-row:span 2;}
+      .card--tall{grid-column:span 3;grid-row:span 2;}
+      .card--small{grid-column:span 3;grid-row:span 1;}
+      .card--medium{grid-column:span 6;grid-row:span 2;}
+      .card--feature{grid-column:span 6;grid-row:span 2;}
+    }
+    @media(max-width:540px){
+      .bento-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;}
+      .card--wide,.card--tall,.card--medium,.card--feature,.card--small{grid-column:span 2;grid-row:span 1;}
+      .card--wide,.card--medium,.card--feature{grid-row:span 2;}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation:none!important;}}
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <a href="#" class="logo">Touba <span>Optics</span></a>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero__bar"></div>
+    <div class="hero__arabesque"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Grand Magal de Touba</p>
+      <h1 class="hero__title">Touba<br>Optics</h1>
+      <p class="hero__slogan">Immortaliser la dévotion et les moments partagés au cœur de la ville sainte.</p>
+      <a href="#galerie" class="hero__cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21,15 16,10 5,21"/>
+        </svg>
+        Voir la galerie
+      </a>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <div class="hero__scroll-line"></div>
+      <span>Défiler</span>
+    </div>
+  </section>
+
+  <section class="gallery-section" id="galerie">
+    <div class="section-header">
+      <p class="section-eyebrow">Galerie Photographique</p>
+      <h2 class="section-title">Moments du Grand Magal</h2>
+    </div>
+    <div class="gallery-loading" id="galleryLoading">
+      <div class="spinner"></div>
+      <p class="loading-text">Chargement des photos depuis Google Drive…</p>
+    </div>
+    <div class="gallery-error" id="galleryError">
+      <p>Impossible de charger les photos. Vérifie que le dossier Drive est public.</p>
+    </div>
+    <div class="filter-bar" id="filterBar" style="display:none;"></div>
+    <div class="bento-grid" id="bentoGrid" style="display:none;"></div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Fermer">&#x2715;</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+    <div class="lightbox__info">
+      <div class="lightbox__name" id="lightboxName"></div>
+      <div class="lightbox__caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer__logo">Touba Optics</div>
+    <p class="footer__slogan">Immortaliser la dévotion et les moments partagés au cœur de la ville sainte.</p>
+    <p class="footer__copy">&copy; 2024 Touba Optics &mdash; Galerie du Grand Magal de Touba</p>
+  </footer>
+
+  <script>
+    /* ════════════════════════════════════════
+       CONFIG — modifie uniquement ces 2 lignes
+       ════════════════════════════════════════ */
+    const API_KEY   = 'AIzaSyCqgizZ82QjQ11ie96RPmQ7mpYHxr-O0vc';
+    const FOLDER_ID = '1dupMnGvPOGBJLnLIG8yoyRx8nmtegn7m';
+
+    /* Séquence de tailles bento (se répète) */
+    const SIZES = [
+      'card--wide','card--tall',
+      'card--small','card--small',
+      'card--feature','card--medium',
+      'card--medium','card--tall',
+      'card--small','card--small'
+    ];
+
+    /* ── Sticky header ── */
+    window.addEventListener('scroll', () => {
+      document.getElementById('site-header').classList.toggle('scrolled', scrollY > 60);
+    }, { passive: true });
+    document.querySelector('.hero__cta').addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('galerie').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ── Extraction du nom depuis le nom de fichier ──
+       Convention : "Prenom_Nom_001.jpg" -> "Prenom Nom"
+       Sinon : nom de fichier nettoyé             */
+    function extractPerson(filename) {
+      const base  = filename.replace(/\.[^.]+$/, '');
+      const match = base.match(/^([A-Za-z\u00C0-\u024F _-]+?)[\s_-]*\d/);
+      if (match) return match[1].replace(/[_-]/g, ' ').trim();
+      return base.replace(/[_-]/g, ' ').replace(/\s+/g, ' ').trim() || 'Photo';
+    }
+
+    /* ── Récupère toutes les images du dossier Drive ── */
+    async function fetchPhotos() {
+      let photos = [], pageToken = '';
+      const mime = "mimeType contains 'image/'";
+      do {
+        const p = new URLSearchParams({
+          q: `'${FOLDER_ID}' in parents and ${mime} and trashed=false`,
+          fields: 'nextPageToken,files(id,name)',
+          pageSize: 100,
+          key: API_KEY,
+          ...(pageToken ? { pageToken } : {})
+        });
+        const r = await fetch('https://www.googleapis.com/drive/v3/files?' + p);
+        const d = await r.json();
+        if (d.error) throw new Error(d.error.message);
+        photos = photos.concat(d.files || []);
+        pageToken = d.nextPageToken || '';
+      } while (pageToken);
+      return photos;
+    }
+
+    /* ── Construit la grille ── */
+    function buildGallery(photos) {
+      const grid      = document.getElementById('bentoGrid');
+      const filterBar = document.getElementById('filterBar');
+      document.getElementById('galleryLoading').style.display = 'none';
+      grid.style.display = 'grid';
+      filterBar.style.display = 'flex';
+
+      /* Personnes uniques */
+      const people = [...new Set(photos.map(p => extractPerson(p.name)))].sort();
+
+      /* Filtre "Tous" */
+      const allBtn = document.createElement('button');
+      allBtn.className = 'filter-btn active';
+      allBtn.textContent = 'Tous';
+      allBtn.dataset.filter = 'all';
+      filterBar.appendChild(allBtn);
+      people.forEach(name => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.textContent = name;
+        btn.dataset.filter = name;
+        filterBar.appendChild(btn);
+      });
+
+      /* Cartes */
+      const cards = [];
+      photos.forEach((photo, i) => {
+        const person  = extractPerson(photo.name);
+        const size    = SIZES[i % SIZES.length];
+        const src     = 'https://lh3.googleusercontent.com/d/' + photo.id;
+        const caption = photo.name.replace(/\.[^.]+$/, '').replace(/[_-]/g, ' ');
+
+        const card = document.createElement('div');
+        card.className = 'card ' + size + ' card--skeleton';
+        card.dataset.person  = person;
+        card.dataset.src     = src;
+        card.dataset.name    = person;
+        card.dataset.caption = caption;
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+
+        /* Chargement image */
+        const img = new Image();
+        img.alt = person;
+        img.onload = () => { card.classList.remove('card--skeleton'); card.insertBefore(img, card.firstChild); };
+        img.onerror = () => card.classList.remove('card--skeleton');
+        img.src = src;
+
+        /* Overlay */
+        const ov = document.createElement('div');
+        ov.className = 'card__overlay';
+        ov.innerHTML = '<div class="card__name">' + person + '</div><div class="card__caption">' + caption + '</div>';
+        card.appendChild(ov);
+
+        grid.appendChild(card);
+        cards.push(card);
+      });
+
+      /* Animation d'entrée */
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.06 });
+      cards.forEach((c, i) => {
+        c.style.opacity = '0';
+        c.style.transform = 'translateY(20px)';
+        c.style.transition = 'opacity 0.5s ease ' + (i * 0.03) + 's, transform 0.5s ease ' + (i * 0.03) + 's';
+        obs.observe(c);
+      });
+
+      /* Filtre */
+      filterBar.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.person !== f));
+      });
+
+      /* Lightbox */
+      cards.forEach(c => {
+        c.addEventListener('click', () => openLightbox(c));
+        c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openLightbox(c); });
+      });
+    }
+
+    /* ── Lightbox ── */
+    const lightbox = document.getElementById('lightbox');
+    function openLightbox(card) {
+      document.getElementById('lightboxImg').src = card.dataset.src;
+      document.getElementById('lightboxImg').alt = card.dataset.name;
+      document.getElementById('lightboxName').textContent = card.dataset.name;
+      document.getElementById('lightboxCaption').textContent = card.dataset.caption;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(() => { document.getElementById('lightboxImg').src = ''; }, 300);
+    }
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    /* ── Init ── */
+    (async () => {
+      try {
+        const photos = await fetchPhotos();
+        if (!photos.length) {
+          document.getElementById('galleryLoading').style.display = 'none';
+          const err = document.getElementById('galleryError');
+          err.style.display = 'block';
+          err.querySelector('p').textContent = 'Le dossier est vide ou inaccessible. Vérifie le partage Drive.';
+          return;
+        }
+        buildGallery(photos);
+      } catch (err) {
+        document.getElementById('galleryLoading').style.display = 'none';
+        document.getElementById('galleryError').style.display = 'block';
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>
